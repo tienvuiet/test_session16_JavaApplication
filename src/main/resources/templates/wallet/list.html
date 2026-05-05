@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Ví</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-4">
+    <h2 class="mb-3">Danh sách Ví</h2>
+
+    <a href="/wallet/create" class="btn btn-primary mb-3">Tạo Ví</a>
+
+    <table class="table table-bordered table-hover">
+        <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Số dư</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="w : ${wallets}">
+            <td th:text="${w.id}"></td>
+            <td th:text="${w.balance}"></td>
+            <td>
+                <a th:href="@{/wallet/{id}(id=${w.id})}" class="btn btn-info btn-sm">Xem</a>
+                <form th:action="@{/wallet/delete/{id}(id=${w.id})}" method="post" style="display:inline;">
+                    <button class="btn btn-danger btn-sm">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

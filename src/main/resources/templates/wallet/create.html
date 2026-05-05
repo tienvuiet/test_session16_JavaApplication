@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo Ví</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-4">
+    <h2>Tạo Ví</h2>
+
+    <form th:action="@{/wallet/save}" method="post">
+        <div class="form-group">
+            <label>Số dư</label>
+            <input type="number" name="balance" class="form-control"/>
+        </div>
+
+        <button class="btn btn-success">Lưu</button>
+        <a href="/wallet" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>
+
+</body>
+</html>
